@@ -1,0 +1,618 @@
+{
+  "name": "N\u00fcrburgring Nordschleife",
+  "originLat": 50.3555,
+  "originLon": 6.9685,
+  "baseElevationM": 320.0,
+  "totalLength": 20776.79,
+  "sampleSpacing": 4.00015,
+  "sampleCount": 5194,
+  "floatsPerSample": 16,
+  "minElevationM": 340.7,
+  "maxElevationM": 627.6,
+  "maxGradePct": 17.3,
+  "sections": [
+    {
+      "name": "T13",
+      "sStart": 0.0,
+      "sEnd": 199.0,
+      "sMid": 99.5,
+      "kmMark": 0.1,
+      "elevationM": 621.7,
+      "widthM": 9.0
+    },
+    {
+      "name": "Sabine-Schmitz-Kurve",
+      "sStart": 228.1,
+      "sEnd": 342.9,
+      "sMid": 285.5,
+      "kmMark": 0.29,
+      "elevationM": 626.8,
+      "widthM": 9.0
+    },
+    {
+      "name": "Hatzenbogen",
+      "sStart": 342.9,
+      "sEnd": 810.4,
+      "sMid": 576.6,
+      "kmMark": 0.58,
+      "elevationM": 608.0,
+      "widthM": 7.8
+    },
+    {
+      "name": "Hatzenbach",
+      "sStart": 810.4,
+      "sEnd": 1404.3,
+      "sMid": 1107.4,
+      "kmMark": 1.11,
+      "elevationM": 584.0,
+      "widthM": 7.7
+    },
+    {
+      "name": "Hocheichen",
+      "sStart": 1404.3,
+      "sEnd": 1934.0,
+      "sMid": 1669.1,
+      "kmMark": 1.67,
+      "elevationM": 573.3,
+      "widthM": 7.6
+    },
+    {
+      "name": "Quiddelbacher H\u00f6he",
+      "sStart": 1998.2,
+      "sEnd": 2334.4,
+      "sMid": 2166.3,
+      "kmMark": 2.17,
+      "elevationM": 561.6,
+      "widthM": 7.8
+    },
+    {
+      "name": "Flugplatz",
+      "sStart": 2334.4,
+      "sEnd": 3030.8,
+      "sMid": 2682.6,
+      "kmMark": 2.68,
+      "elevationM": 588.5,
+      "widthM": 7.9
+    },
+    {
+      "name": "Schwedenkreuz",
+      "sStart": 3030.8,
+      "sEnd": 3787.6,
+      "sMid": 3409.2,
+      "kmMark": 3.41,
+      "elevationM": 561.5,
+      "widthM": 8.0
+    },
+    {
+      "name": "Aremberg",
+      "sStart": 3787.6,
+      "sEnd": 4170.2,
+      "sMid": 3978.9,
+      "kmMark": 3.98,
+      "elevationM": 531.9,
+      "widthM": 8.5
+    },
+    {
+      "name": "Fuchsr\u00f6hre",
+      "sStart": 4170.2,
+      "sEnd": 5032.7,
+      "sMid": 4601.4,
+      "kmMark": 4.6,
+      "elevationM": 485.9,
+      "widthM": 8.0
+    },
+    {
+      "name": "Adenauer Forst",
+      "sStart": 5032.7,
+      "sEnd": 5534.8,
+      "sMid": 5283.7,
+      "kmMark": 5.28,
+      "elevationM": 477.5,
+      "widthM": 8.5
+    },
+    {
+      "name": "Metzgesfeld",
+      "sStart": 5534.8,
+      "sEnd": 6244.1,
+      "sMid": 5889.4,
+      "kmMark": 5.89,
+      "elevationM": 465.6,
+      "widthM": 8.0
+    },
+    {
+      "name": "Kallenhard",
+      "sStart": 6244.1,
+      "sEnd": 6760.4,
+      "sMid": 6502.2,
+      "kmMark": 6.5,
+      "elevationM": 447.6,
+      "widthM": 8.0
+    },
+    {
+      "name": "Spiegelkurve",
+      "sStart": 6760.4,
+      "sEnd": 6946.4,
+      "sMid": 6853.4,
+      "kmMark": 6.85,
+      "elevationM": 431.7,
+      "widthM": 10.0
+    },
+    {
+      "name": "Dreifach-Rechts",
+      "sStart": 6946.4,
+      "sEnd": 7285.8,
+      "sMid": 7116.1,
+      "kmMark": 7.12,
+      "elevationM": 395.4,
+      "widthM": 8.0
+    },
+    {
+      "name": "Wehrseifen",
+      "sStart": 7285.8,
+      "sEnd": 7683.3,
+      "sMid": 7484.6,
+      "kmMark": 7.48,
+      "elevationM": 381.8,
+      "widthM": 8.0
+    },
+    {
+      "name": "Breidscheid",
+      "sStart": 7683.3,
+      "sEnd": 8176.1,
+      "sMid": 7929.7,
+      "kmMark": 7.93,
+      "elevationM": 355.1,
+      "widthM": 8.0
+    },
+    {
+      "name": "Exm\u00fchle",
+      "sStart": 8176.1,
+      "sEnd": 8575.1,
+      "sMid": 8375.6,
+      "kmMark": 8.38,
+      "elevationM": 354.5,
+      "widthM": 8.0
+    },
+    {
+      "name": "Lauda-Links",
+      "sStart": 8575.1,
+      "sEnd": 8933.5,
+      "sMid": 8754.3,
+      "kmMark": 8.75,
+      "elevationM": 372.7,
+      "widthM": 8.0
+    },
+    {
+      "name": "Bergwerk",
+      "sStart": 8933.5,
+      "sEnd": 9338.0,
+      "sMid": 9135.7,
+      "kmMark": 9.14,
+      "elevationM": 381.5,
+      "widthM": 7.4
+    },
+    {
+      "name": "Senkenlinks",
+      "sStart": 9338.0,
+      "sEnd": 10005.5,
+      "sMid": 9671.7,
+      "kmMark": 9.67,
+      "elevationM": 404.0,
+      "widthM": 7.2
+    },
+    {
+      "name": "Kesselchen",
+      "sStart": 10005.5,
+      "sEnd": 10790.1,
+      "sMid": 10397.8,
+      "kmMark": 10.4,
+      "elevationM": 448.8,
+      "widthM": 8.0
+    },
+    {
+      "name": "Mutkurve",
+      "sStart": 10790.1,
+      "sEnd": 11168.7,
+      "sMid": 10979.4,
+      "kmMark": 10.98,
+      "elevationM": 501.3,
+      "widthM": 8.0
+    },
+    {
+      "name": "Klostertal",
+      "sStart": 11168.7,
+      "sEnd": 11517.6,
+      "sMid": 11343.1,
+      "kmMark": 11.34,
+      "elevationM": 531.2,
+      "widthM": 9.0
+    },
+    {
+      "name": "Steilstrecke",
+      "sStart": 11517.6,
+      "sEnd": 12050.6,
+      "sMid": 11784.1,
+      "kmMark": 11.78,
+      "elevationM": 544.2,
+      "widthM": 9.0
+    },
+    {
+      "name": "Karussell",
+      "sStart": 12050.6,
+      "sEnd": 12203.5,
+      "sMid": 12127.1,
+      "kmMark": 12.13,
+      "elevationM": 554.4,
+      "widthM": 11.0
+    },
+    {
+      "name": "Hohe Acht",
+      "sStart": 12203.5,
+      "sEnd": 13321.7,
+      "sMid": 12762.6,
+      "kmMark": 12.76,
+      "elevationM": 586.9,
+      "widthM": 8.6
+    },
+    {
+      "name": "Hedwigsh\u00f6he",
+      "sStart": 13321.7,
+      "sEnd": 13477.7,
+      "sMid": 13399.7,
+      "kmMark": 13.4,
+      "elevationM": 615.1,
+      "widthM": 8.0
+    },
+    {
+      "name": "Wippermann",
+      "sStart": 13477.7,
+      "sEnd": 13793.0,
+      "sMid": 13635.3,
+      "kmMark": 13.64,
+      "elevationM": 598.8,
+      "widthM": 8.7
+    },
+    {
+      "name": "Eschbach",
+      "sStart": 13793.0,
+      "sEnd": 14216.1,
+      "sMid": 14004.5,
+      "kmMark": 14.0,
+      "elevationM": 573.6,
+      "widthM": 9.0
+    },
+    {
+      "name": "Br\u00fcnnchen",
+      "sStart": 14216.1,
+      "sEnd": 14703.5,
+      "sMid": 14459.8,
+      "kmMark": 14.46,
+      "elevationM": 543.4,
+      "widthM": 10.0
+    },
+    {
+      "name": "Eiskurve",
+      "sStart": 14703.5,
+      "sEnd": 14888.8,
+      "sMid": 14796.2,
+      "kmMark": 14.8,
+      "elevationM": 553.2,
+      "widthM": 10.0
+    },
+    {
+      "name": "Pflanzgarten",
+      "sStart": 14888.8,
+      "sEnd": 15652.5,
+      "sMid": 15270.7,
+      "kmMark": 15.27,
+      "elevationM": 539.0,
+      "widthM": 8.0
+    },
+    {
+      "name": "Sprungh\u00fcgel",
+      "sStart": 15652.5,
+      "sEnd": 15916.3,
+      "sMid": 15784.4,
+      "kmMark": 15.78,
+      "elevationM": 542.3,
+      "widthM": 7.9
+    },
+    {
+      "name": "Stefan-Bellof-S",
+      "sStart": 15916.3,
+      "sEnd": 16350.9,
+      "sMid": 16133.6,
+      "kmMark": 16.13,
+      "elevationM": 531.1,
+      "widthM": 8.7
+    },
+    {
+      "name": "Schwalbenschwanz",
+      "sStart": 16350.9,
+      "sEnd": 16841.6,
+      "sMid": 16596.2,
+      "kmMark": 16.6,
+      "elevationM": 535.4,
+      "widthM": 8.0
+    },
+    {
+      "name": "Mini-Karussell",
+      "sStart": 16841.6,
+      "sEnd": 17222.4,
+      "sMid": 17032.0,
+      "kmMark": 17.03,
+      "elevationM": 549.0,
+      "widthM": 10.0
+    },
+    {
+      "name": "Galgenkopf",
+      "sStart": 17222.4,
+      "sEnd": 17911.7,
+      "sMid": 17567.1,
+      "kmMark": 17.57,
+      "elevationM": 561.9,
+      "widthM": 9.0
+    },
+    {
+      "name": "N\u00fcrburgring Nordschleife",
+      "sStart": 17911.7,
+      "sEnd": 17939.3,
+      "sMid": 17925.5,
+      "kmMark": 17.93,
+      "elevationM": 555.7,
+      "widthM": 12.0
+    },
+    {
+      "name": "D\u00f6ttinger H\u00f6he",
+      "sStart": 17939.3,
+      "sEnd": 18685.0,
+      "sMid": 18312.1,
+      "kmMark": 18.31,
+      "elevationM": 543.2,
+      "widthM": 12.0
+    },
+    {
+      "name": "Antoniusbuche",
+      "sStart": 19176.0,
+      "sEnd": 20078.9,
+      "sMid": 19627.4,
+      "kmMark": 19.63,
+      "elevationM": 584.0,
+      "widthM": 12.0
+    },
+    {
+      "name": "Tiergarten",
+      "sStart": 20078.9,
+      "sEnd": 20368.8,
+      "sMid": 20223.9,
+      "kmMark": 20.22,
+      "elevationM": 587.0,
+      "widthM": 7.5
+    },
+    {
+      "name": "Hohenrain",
+      "sStart": 20368.8,
+      "sEnd": 20756.5,
+      "sMid": 20562.7,
+      "kmMark": 20.56,
+      "elevationM": 607.5,
+      "widthM": 7.0
+    }
+  ],
+  "bridges": [
+    {
+      "wayId": 41395673,
+      "name": "Bridge 1",
+      "sStart": 199.0,
+      "sEnd": 228.1,
+      "sMid": 213.6,
+      "widthM": 9.0,
+      "lengthM": 29.1
+    },
+    {
+      "wayId": 41395681,
+      "name": "Bridge 2",
+      "sStart": 1934.0,
+      "sEnd": 1998.2,
+      "sMid": 1966.1,
+      "widthM": 8.0,
+      "lengthM": 64.3
+    },
+    {
+      "wayId": 41395647,
+      "name": "Bridge 3",
+      "sStart": 8050.2,
+      "sEnd": 8068.0,
+      "sMid": 8059.1,
+      "widthM": 9.0,
+      "lengthM": 17.8
+    },
+    {
+      "wayId": 41395652,
+      "name": "N\u00fcrburgring Nordschleife",
+      "sStart": 17911.7,
+      "sEnd": 17939.3,
+      "sMid": 17925.5,
+      "widthM": 12.0,
+      "lengthM": 27.5
+    },
+    {
+      "wayId": 41395668,
+      "name": "Bridge 5",
+      "sStart": 20756.5,
+      "sEnd": 0.0,
+      "sMid": 20766.6,
+      "widthM": 8.0,
+      "lengthM": 20.3
+    }
+  ],
+  "kmMarkers": [
+    {
+      "km": 1,
+      "s": 1000.0,
+      "x": -2027.05,
+      "y": 264.38,
+      "z": 1933.35,
+      "elevationM": 584.4
+    },
+    {
+      "km": 2,
+      "s": 2000.0,
+      "x": -2767.47,
+      "y": 238.87,
+      "z": 1403.61,
+      "elevationM": 558.9
+    },
+    {
+      "km": 3,
+      "s": 3000.0,
+      "x": -2959.72,
+      "y": 262.14,
+      "z": 511.08,
+      "elevationM": 582.1
+    },
+    {
+      "km": 4,
+      "s": 4000.0,
+      "x": -3433.15,
+      "y": 210.69,
+      "z": -298.9,
+      "elevationM": 530.7
+    },
+    {
+      "km": 5,
+      "s": 5000.0,
+      "x": -2711.08,
+      "y": 160.32,
+      "z": -944.69,
+      "elevationM": 480.3
+    },
+    {
+      "km": 6,
+      "s": 6000.0,
+      "x": -2213.82,
+      "y": 141.81,
+      "z": -1716.06,
+      "elevationM": 461.8
+    },
+    {
+      "km": 7,
+      "s": 7000.0,
+      "x": -2210.63,
+      "y": 88.02,
+      "z": -2414.41,
+      "elevationM": 408.0
+    },
+    {
+      "km": 8,
+      "s": 8000.0,
+      "x": -1350.7,
+      "y": 20.8,
+      "z": -2344.78,
+      "elevationM": 340.8
+    },
+    {
+      "km": 9,
+      "s": 9000.0,
+      "x": -570.3,
+      "y": 48.09,
+      "z": -2828.98,
+      "elevationM": 368.1
+    },
+    {
+      "km": 10,
+      "s": 10000.0,
+      "x": -82.7,
+      "y": 98.33,
+      "z": -2109.6,
+      "elevationM": 418.3
+    },
+    {
+      "km": 11,
+      "s": 11000.0,
+      "x": 859.24,
+      "y": 183.27,
+      "z": -1875.38,
+      "elevationM": 503.3
+    },
+    {
+      "km": 12,
+      "s": 12000.0,
+      "x": 1280.28,
+      "y": 229.07,
+      "z": -1893.54,
+      "elevationM": 549.1
+    },
+    {
+      "km": 13,
+      "s": 13000.0,
+      "x": 1816.2,
+      "y": 292.59,
+      "z": -2294.32,
+      "elevationM": 612.6
+    },
+    {
+      "km": 14,
+      "s": 14000.0,
+      "x": 2457.4,
+      "y": 254.09,
+      "z": -1894.35,
+      "elevationM": 574.1
+    },
+    {
+      "km": 15,
+      "s": 15000.0,
+      "x": 2244.16,
+      "y": 237.34,
+      "z": -1300.62,
+      "elevationM": 557.3
+    },
+    {
+      "km": 16,
+      "s": 16000.0,
+      "x": 1799.27,
+      "y": 213.5,
+      "z": -502.21,
+      "elevationM": 533.5
+    },
+    {
+      "km": 17,
+      "s": 17000.0,
+      "x": 910.4,
+      "y": 227.56,
+      "z": -276.62,
+      "elevationM": 547.6
+    },
+    {
+      "km": 18,
+      "s": 18000.0,
+      "x": 966.5,
+      "y": 232.96,
+      "z": 361.1,
+      "elevationM": 553.0
+    },
+    {
+      "km": 19,
+      "s": 19000.0,
+      "x": 111.68,
+      "y": 233.69,
+      "z": 880.04,
+      "elevationM": 553.7
+    },
+    {
+      "km": 20,
+      "s": 20000.0,
+      "x": -714.31,
+      "y": 266.15,
+      "z": 1437.54,
+      "elevationM": 586.2
+    }
+  ],
+  "demConfig": {
+    "originX": -3800.0,
+    "originZ": -3800.0,
+    "sizeM": 7600.0,
+    "gridRes": 256,
+    "baseEle": 320.0
+  }
+}

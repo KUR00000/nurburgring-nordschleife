@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.cache/
+.agents/
+skills-lock.json
+context.md
+research/
+*.glb
+Weathered_asphalt_road_texture_*.png
+Alpine_hillside_grass_texture_*.png
+Limestone_mountain_cliff_rock_*.png
+Sky_dome_panorama_morning_sunlight_*.png
+!public/assets/models/*.glb

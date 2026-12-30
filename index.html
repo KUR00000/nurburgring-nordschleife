@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181a1d'/%3E%3Cpath d='M8 22L14 10l4 8 6-9' stroke='%23e03a3a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Nürburgring Nordschleife — Three.js r188</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- Loading screen -->
+    <div id="loader">
+      <div class="loader-card">
+        <div class="loader-kicker">THREE.JS r188 · WEBGPU · EU-DEM 25M · OSM 20.8 KM</div>
+        <h1>Nürburgring Nordschleife</h1>
+        <p id="loader-status">Loading real GPS track geometry, Eifel DEM & HDR assets…</p>
+        <div class="progress-track">
+          <div id="loader-bar" class="progress-fill"></div>
+        </div>
+        <div id="loader-detail" class="loader-detail">0%</div>
+      </div>
+    </div>
+
+    <!-- Telemetry & Minimap HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div id="biome-pill" class="pill pill-accent">T13 Start / Finish · 0.0 km</div>
+        <div id="elev-pill" class="pill pill-mono">622 m ASL · 0.0%</div>
+        <div id="camera-pill" class="pill pill-muted">Cam: Chase</div>
+        <select id="section-select" class="pill pill-select" title="Jump to Nordschleife Section">
+          <option value="">Jump to Section…</option>
+        </select>
+        <button id="btn-castle" class="pill pill-btn" title="View Burg Nürburg Castle">Burg Nürburg</button>
+      </div>
+
+      <div class="hud-top-right">
+        <div id="stats-pill" class="pill pill-mono">0 FPS · 0 calls · 0k tris</div>
+        <button id="btn-wet" class="pill pill-btn" title="Cycle Road Wetness (R)">Damp</button>
+        <button id="btn-rain" class="pill pill-btn" title="Cycle Eifel Rain (N)">Clear</button>
+        <button id="btn-pt" class="pill pill-btn" title="Toggle BVH Path-Tracing Photo Mode (P)">PT</button>
+        <button id="btn-grade" class="pill pill-btn" title="Cycle Color Grade (G)">Eifel</button>
+        <button id="btn-audio" class="pill pill-btn" title="Toggle Audio (M)">Audio: Off</button>
+        <button id="btn-quality" class="pill pill-btn" title="Cycle Quality (Q)">High</button>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="speed-readout">
+          <span id="speed-val">100</span>
+          <span class="speed-unit">km/h</span>
+        </div>
+        <div class="dist-readout">
+          <span id="dist-val">0.00</span> / 20.8 km · Lap <span id="lap-val">1</span> · <span id="time-val">0:00.0</span>
+        </div>
+      </div>
+
+      <div class="hud-minimap-wrap">
+        <canvas id="minimap" width="168" height="168"></canvas>
+      </div>
+
+      <div class="hud-bottom-right controls-hint">
+        <span><kbd>W/S</kbd> Speed</span>
+        <span><kbd>A/D</kbd> Steer</span>
+        <span><kbd>Space</kbd> Auto</span>
+        <span><kbd>C</kbd> Cam</span>
+        <span><kbd>Q</kbd> Quality</span>
+        <span><kbd>G</kbd> Grade</span>
+        <span><kbd>R</kbd> Road</span>
+        <span><kbd>N</kbd> Rain</span>
+        <span><kbd>P</kbd> PathTrace</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
