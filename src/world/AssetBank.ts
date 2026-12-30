@@ -32,21 +32,10 @@ export type PropAsset = PropPrimitive[];
 
 export interface LoadedAssets {
   hdri: {
-    golden: THREE.DataTexture;
     cloudy: THREE.DataTexture;
   };
   textures: {
-    road: THREE.DataTexture;
-    roadNor: THREE.DataTexture;
-    roadRough: THREE.DataTexture;
-    grass: THREE.DataTexture;
-    grassNor: THREE.DataTexture;
     forestDiff: THREE.DataTexture;
-    forestNor: THREE.DataTexture;
-    forestRough: THREE.DataTexture;
-    cliffDiff: THREE.DataTexture;
-    cliffNor: THREE.DataTexture;
-    cliffRough: THREE.DataTexture;
     grassStrainsAtlas: THREE.DataTexture;
     grassStrainsNor: THREE.DataTexture;
     impostorSpruceAlbedo: THREE.DataTexture;
@@ -68,8 +57,6 @@ export interface LoadedAssets {
     nringArmcoRough: THREE.Texture;
     nringFenceAlpha: THREE.Texture;
     nringKarussell: THREE.Texture;
-    nringKarussellNor: THREE.Texture;
-    nringKarussellRough: THREE.Texture;
     nringGraffitiAlpha: THREE.Texture;
     eifelHouse: THREE.Texture;
     eifelHouseNor: THREE.Texture;
@@ -79,26 +66,15 @@ export interface LoadedAssets {
     burgBasaltNor: THREE.Texture;
     burgBasaltRough: THREE.Texture;
     eifelWildMeadow: THREE.Texture;
-    eifelWildMeadowNor: THREE.Texture;
   };
   models: {
-    pineV0: PropAsset;
-    pineV1: PropAsset;
-    pineV2: PropAsset;
     pineLod1: PropAsset;
-    larchV0: PropAsset;
-    larchV1: PropAsset;
     larchLod1: PropAsset;
-    oakLod0: PropAsset;
     oakLod1: PropAsset;
     fern: PropAsset;
     shrub: PropAsset;
-    rock: PropAsset;
     rockMoss: PropAsset;
     dryBranch: PropAsset;
-    barkDebris: PropAsset;
-    treeStump: PropAsset;
-    fencePost: PropAsset;
   };
 }
 
@@ -371,41 +347,20 @@ export async function loadAssetBank(
 
   const tasks: Array<{ label: string; run: () => Promise<unknown> }> = [
     { label: 'Overcast Eifel 2K HDRI…', run: () => hdrLoader.loadAsync('/assets/hdri/alps_cloudy_2k.hdr') },
-    { label: 'Golden hour 2K HDRI…', run: () => hdrLoader.loadAsync('/assets/hdri/alps_golden_2k.hdr') },
-    { label: 'HDR asphalt diffuse EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/road_asphalt.exr') },
-    { label: 'HDR asphalt normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/road_asphalt_nor.exr') },
-    { label: 'HDR asphalt roughness EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/road_asphalt_rough.exr') },
-    { label: 'HDR meadow grass EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/terrain_grass.exr') },
-    { label: 'HDR grass normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/terrain_grass_nor.exr') },
     { label: 'HDR forest floor EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/forest_floor_diff.exr') },
-    { label: 'HDR forest normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/forest_floor_nor.exr') },
-    { label: 'HDR forest roughness EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/forest_floor_rough.exr') },
-    { label: 'HDR limestone cliff EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/cliff_diff.exr') },
-    { label: 'HDR cliff normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/cliff_nor.exr') },
-    { label: 'HDR cliff roughness EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/cliff_rough.exr') },
     { label: 'HDR 4-strain grass atlas EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/grass_strains_atlas.exr') },
     { label: 'HDR grass blade normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/grass_strains_nor.exr') },
     { label: 'Spruce impostor atlas EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/impostor_spruce_albedo.exr') },
     { label: 'Spruce impostor normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/impostor_spruce_nor.exr') },
     { label: 'Larch impostor atlas EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/impostor_larch_albedo.exr') },
     { label: 'Larch impostor normal EXR…', run: () => exrLoader.loadAsync('/assets/hdr_textures/impostor_larch_nor.exr') },
-    { label: 'Norway spruce A…', run: () => gltfLoader.loadAsync('/assets/models/tree_pine_v0.glb') },
-    { label: 'Norway spruce B…', run: () => gltfLoader.loadAsync('/assets/models/tree_pine_v1.glb') },
-    { label: 'Norway spruce C…', run: () => gltfLoader.loadAsync('/assets/models/tree_pine_v2.glb') },
     { label: 'Norway spruce LOD1…', run: () => gltfLoader.loadAsync('/assets/models/tree_pine_lod1.glb') },
-    { label: 'Autumn beech/larch A…', run: () => gltfLoader.loadAsync('/assets/models/tree_larch_v0.glb') },
-    { label: 'Autumn beech/larch B…', run: () => gltfLoader.loadAsync('/assets/models/tree_larch_v1.glb') },
     { label: 'Autumn beech/larch LOD1…', run: () => gltfLoader.loadAsync('/assets/models/tree_larch_lod1.glb') },
-    { label: 'European oak LOD0…', run: () => gltfLoader.loadAsync('/assets/models/tree_oak_lod0.glb') },
     { label: 'European oak LOD1…', run: () => gltfLoader.loadAsync('/assets/models/tree_oak_lod1.glb') },
     { label: 'Photogrammetry ferns…', run: () => gltfLoader.loadAsync('/assets/models/fern_roadside.glb') },
     { label: 'Photogrammetry shrubs…', run: () => gltfLoader.loadAsync('/assets/models/shrub_roadside.glb') },
-    { label: 'Mossy limestone boulder…', run: () => gltfLoader.loadAsync('/assets/models/rock_boulder.glb') },
     { label: 'Alpine moss rock…', run: () => gltfLoader.loadAsync('/assets/models/rock_moss.glb') },
     { label: 'Dry forest branches…', run: () => gltfLoader.loadAsync('/assets/models/dry_branch.glb') },
-    { label: 'Forest bark debris…', run: () => gltfLoader.loadAsync('/assets/models/bark_debris.glb') },
-    { label: 'Alpine tree stump…', run: () => gltfLoader.loadAsync('/assets/models/tree_stump.glb') },
-    { label: 'Pasture fence post…', run: () => gltfLoader.loadAsync('/assets/models/fence_post.glb') },
     { label: 'Eifel overcast sky dome…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_overcast_sky_seamless.png') },
     { label: 'Eifel emerald grassland…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_grassland_tile.png') },
     { label: 'Eifel grassland normal…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_grassland_nor.png') },
@@ -421,8 +376,6 @@ export async function loadAssetBank(
     { label: 'Armco roughness map…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_armco_galvanized_rough.png') },
     { label: 'FIA catch fence alpha…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_fia_fence_alpha.png') },
     { label: 'Karussell concrete slabs…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_karussell_concrete_tile.png') },
-    { label: 'Karussell normal map…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_karussell_concrete_nor.png') },
-    { label: 'Karussell roughness map…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_karussell_concrete_rough.png') },
     { label: 'Track graffiti decal…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/nring_track_graffiti_alpha.png') },
     { label: 'Eifel village facade…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_house_facade_tile.png') },
     { label: 'Eifel house normal…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_house_facade_nor.png') },
@@ -432,7 +385,6 @@ export async function loadAssetBank(
     { label: 'Basalt normal…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/burg_basalt_masonry_nor.png') },
     { label: 'Basalt roughness…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/burg_basalt_masonry_rough.png') },
     { label: 'Eifel wild meadow…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_wild_meadow_tile.png') },
-    { label: 'Wild meadow normal…', run: () => texLoader.loadAsync('/assets/nurburgring_tex/eifel_wild_meadow_nor.png') },
   ];
 
   let completed = 0;
@@ -447,32 +399,19 @@ export async function loadAssetBank(
 
   const cloudy = results[0] as THREE.DataTexture;
   cloudy.mapping = THREE.EquirectangularReflectionMapping;
-  const golden = results[1] as THREE.DataTexture;
-  golden.mapping = THREE.EquirectangularReflectionMapping;
 
-  const road = configureHdrTexture(results[2] as THREE.DataTexture, maxAnisotropy, true, true, false);
-  const roadNor = configureHdrTexture(results[3] as THREE.DataTexture, maxAnisotropy, false, true, false);
-  const roadRough = configureHdrTexture(results[4] as THREE.DataTexture, maxAnisotropy, false, true, false);
+  const forestDiff = configureHdrTexture(results[1] as THREE.DataTexture, maxAnisotropy, true);
 
-  const grass = configureHdrTexture(results[5] as THREE.DataTexture, maxAnisotropy, true);
-  const grassNor = configureHdrTexture(results[6] as THREE.DataTexture, maxAnisotropy, false);
-  const forestDiff = configureHdrTexture(results[7] as THREE.DataTexture, maxAnisotropy, true);
-  const forestNor = configureHdrTexture(results[8] as THREE.DataTexture, maxAnisotropy, false);
-  const forestRough = configureHdrTexture(results[9] as THREE.DataTexture, maxAnisotropy, false);
-  const cliffDiff = configureHdrTexture(results[10] as THREE.DataTexture, maxAnisotropy, true);
-  const cliffNor = configureHdrTexture(results[11] as THREE.DataTexture, maxAnisotropy, false);
-  const cliffRough = configureHdrTexture(results[12] as THREE.DataTexture, maxAnisotropy, false);
-
-  // Botanical 4-strain grass atlas & normal map (clamp vertically so tips never wrap to root!)
+  // Botanical 5-strain grass atlas & normal map (clamp vertically so tips never wrap to root!)
   const grassStrainsAtlas = configureHdrTexture(
-    results[13] as THREE.DataTexture,
+    results[2] as THREE.DataTexture,
     maxAnisotropy,
     true,
     true,
     true,
   );
   const grassStrainsNor = configureHdrTexture(
-    results[14] as THREE.DataTexture,
+    results[3] as THREE.DataTexture,
     maxAnisotropy,
     false,
     true,
@@ -490,10 +429,10 @@ export async function loadAssetBank(
     tex.needsUpdate = true;
     return tex;
   };
-  const impostorSpruceAlbedo = configureImpostor(results[15] as THREE.DataTexture, true);
-  const impostorSpruceNor = configureImpostor(results[16] as THREE.DataTexture, false);
-  const impostorLarchAlbedo = configureImpostor(results[17] as THREE.DataTexture, true);
-  const impostorLarchNor = configureImpostor(results[18] as THREE.DataTexture, false);
+  const impostorSpruceAlbedo = configureImpostor(results[4] as THREE.DataTexture, true);
+  const impostorSpruceNor = configureImpostor(results[5] as THREE.DataTexture, false);
+  const impostorLarchAlbedo = configureImpostor(results[6] as THREE.DataTexture, true);
+  const impostorLarchNor = configureImpostor(results[7] as THREE.DataTexture, false);
 
   const cfgRepeat = (tex: THREE.Texture, isSrgb: boolean, clampT = false) => {
     tex.colorSpace = isSrgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -505,64 +444,51 @@ export async function loadAssetBank(
     tex.needsUpdate = true;
     return tex;
   };
-  const eifelSky = cfgRepeat(results[36] as THREE.Texture, true, true);
-  const eifelGrass = cfgRepeat(results[37] as THREE.Texture, true);
-  const eifelGrassNor = cfgRepeat(results[38] as THREE.Texture, false);
-  const eifelAsphalt = cfgRepeat(results[39] as THREE.Texture, true);
-  const eifelAsphaltNor = cfgRepeat(results[40] as THREE.Texture, false);
-  const eifelAsphaltRough = cfgRepeat(results[41] as THREE.Texture, false);
-  const eifelAutumnCanopy = cfgRepeat(results[42] as THREE.Texture, true);
-  const eifelSpruceCanopy = cfgRepeat(results[43] as THREE.Texture, true);
-  const nringKerb = cfgRepeat(results[44] as THREE.Texture, true);
-  const nringKerbNor = cfgRepeat(results[45] as THREE.Texture, false);
-  const nringArmco = cfgRepeat(results[46] as THREE.Texture, true, true);
-  const nringArmcoNor = cfgRepeat(results[47] as THREE.Texture, false, true);
-  const nringArmcoRough = cfgRepeat(results[48] as THREE.Texture, false, true);
-  const nringFenceAlpha = cfgRepeat(results[49] as THREE.Texture, true);
-  const nringKarussell = cfgRepeat(results[50] as THREE.Texture, true);
-  const nringKarussellNor = cfgRepeat(results[51] as THREE.Texture, false);
-  const nringKarussellRough = cfgRepeat(results[52] as THREE.Texture, false);
-  const nringGraffitiAlpha = cfgRepeat(results[53] as THREE.Texture, true);
-  const eifelHouse = cfgRepeat(results[54] as THREE.Texture, true, true);
-  const eifelHouseNor = cfgRepeat(results[55] as THREE.Texture, false, true);
-  const eifelSlate = cfgRepeat(results[56] as THREE.Texture, true);
-  const eifelSlateNor = cfgRepeat(results[57] as THREE.Texture, false);
-  const burgBasalt = cfgRepeat(results[58] as THREE.Texture, true);
-  const burgBasaltNor = cfgRepeat(results[59] as THREE.Texture, false);
-  const burgBasaltRough = cfgRepeat(results[60] as THREE.Texture, false);
-  const eifelWildMeadow = cfgRepeat(results[61] as THREE.Texture, true);
-  const eifelWildMeadowNor = cfgRepeat(results[62] as THREE.Texture, false);
+  const eifelSky = cfgRepeat(results[15] as THREE.Texture, true, true);
+  const eifelGrass = cfgRepeat(results[16] as THREE.Texture, true);
+  const eifelGrassNor = cfgRepeat(results[17] as THREE.Texture, false);
+  const eifelAsphalt = cfgRepeat(results[18] as THREE.Texture, true);
+  const eifelAsphaltNor = cfgRepeat(results[19] as THREE.Texture, false);
+  const eifelAsphaltRough = cfgRepeat(results[20] as THREE.Texture, false);
+  const eifelAutumnCanopy = cfgRepeat(results[21] as THREE.Texture, true);
+  const eifelSpruceCanopy = cfgRepeat(results[22] as THREE.Texture, true);
+  const nringKerb = cfgRepeat(results[23] as THREE.Texture, true);
+  const nringKerbNor = cfgRepeat(results[24] as THREE.Texture, false);
+  const nringArmco = cfgRepeat(results[25] as THREE.Texture, true, true);
+  const nringArmcoNor = cfgRepeat(results[26] as THREE.Texture, false, true);
+  const nringArmcoRough = cfgRepeat(results[27] as THREE.Texture, false, true);
+  const nringFenceAlpha = cfgRepeat(results[28] as THREE.Texture, true);
+  const nringKarussell = cfgRepeat(results[29] as THREE.Texture, true);
+  const nringGraffitiAlpha = cfgRepeat(results[30] as THREE.Texture, true);
+  const eifelHouse = cfgRepeat(results[31] as THREE.Texture, true, true);
+  const eifelHouseNor = cfgRepeat(results[32] as THREE.Texture, false, true);
+  const eifelSlate = cfgRepeat(results[33] as THREE.Texture, true);
+  const eifelSlateNor = cfgRepeat(results[34] as THREE.Texture, false);
+  const burgBasalt = cfgRepeat(results[35] as THREE.Texture, true);
+  const burgBasaltNor = cfgRepeat(results[36] as THREE.Texture, false);
+  const burgBasaltRough = cfgRepeat(results[37] as THREE.Texture, false);
+  const eifelWildMeadow = cfgRepeat(results[38] as THREE.Texture, true);
 
   // Deep cool blue-emerald Norway spruce matching the moody Eifel reference photo
   const pineOpts = {
     fallbackColor: 0x162f20,
-    swayAmount: 0.011,
+    swayAmount: 0.008,
     maxAniso: maxAnisotropy,
-    foliageTint: [0.36, 0.62, 0.44] as [number, number, number],
+    foliageTint: [0.34, 0.58, 0.40] as [number, number, number],
   };
 
   // Vibrant early-autumn amber-gold & russet-copper Eifel deciduous accents
   const larchOpts = {
     fallbackColor: 0x9b5216,
-    swayAmount: 0.014,
+    swayAmount: 0.009,
     maxAniso: maxAnisotropy,
-    foliageTint: [1.18, 0.68, 0.20] as [number, number, number],
+    foliageTint: [1.04, 0.58, 0.18] as [number, number, number],
   };
 
   return {
-    hdri: { golden, cloudy },
+    hdri: { cloudy },
     textures: {
-      road,
-      roadNor,
-      roadRough,
-      grass,
-      grassNor,
       forestDiff,
-      forestNor,
-      forestRough,
-      cliffDiff,
-      cliffNor,
-      cliffRough,
       grassStrainsAtlas,
       grassStrainsNor,
       impostorSpruceAlbedo,
@@ -584,8 +510,6 @@ export async function loadAssetBank(
       nringArmcoRough,
       nringFenceAlpha,
       nringKarussell,
-      nringKarussellNor,
-      nringKarussellRough,
       nringGraffitiAlpha,
       eifelHouse,
       eifelHouseNor,
@@ -595,94 +519,39 @@ export async function loadAssetBank(
       burgBasaltNor,
       burgBasaltRough,
       eifelWildMeadow,
-      eifelWildMeadowNor,
     },
     models: {
-      pineV0: extractMultiPrimitiveAsset((results[19] as { scene: THREE.Group }).scene, pineOpts),
-      pineV1: extractMultiPrimitiveAsset((results[20] as { scene: THREE.Group }).scene, {
-        ...pineOpts,
-        swayAmount: 0.013,
-        foliageTint: [0.28, 0.54, 0.38],
-      }),
-      pineV2: extractMultiPrimitiveAsset((results[21] as { scene: THREE.Group }).scene, {
-        ...pineOpts,
-        swayAmount: 0.010,
-        foliageTint: [0.42, 0.68, 0.46],
-      }),
-      pineLod1: extractMultiPrimitiveAsset((results[22] as { scene: THREE.Group }).scene, {
-        ...pineOpts,
-        swayAmount: 0.008,
-        foliageTint: [0.34, 0.58, 0.40],
-      }),
-      larchV0: extractMultiPrimitiveAsset((results[23] as { scene: THREE.Group }).scene, larchOpts),
-      larchV1: extractMultiPrimitiveAsset((results[24] as { scene: THREE.Group }).scene, {
-        ...larchOpts,
-        foliageTint: [1.08, 0.44, 0.16],
-      }),
-      larchLod1: extractMultiPrimitiveAsset((results[25] as { scene: THREE.Group }).scene, {
-        ...larchOpts,
-        swayAmount: 0.009,
-        foliageTint: [1.04, 0.58, 0.18],
-      }),
-      oakLod0: extractMultiPrimitiveAsset((results[26] as { scene: THREE.Group }).scene, {
-        fallbackColor: 0x355822,
-        swayAmount: 0.013,
-        maxAniso: maxAnisotropy,
-        foliageTint: [0.56, 0.78, 0.30],
-      }),
-      oakLod1: extractMultiPrimitiveAsset((results[27] as { scene: THREE.Group }).scene, {
+      pineLod1: extractMultiPrimitiveAsset((results[8] as { scene: THREE.Group }).scene, pineOpts),
+      larchLod1: extractMultiPrimitiveAsset((results[9] as { scene: THREE.Group }).scene, larchOpts),
+      oakLod1: extractMultiPrimitiveAsset((results[10] as { scene: THREE.Group }).scene, {
         fallbackColor: 0x355822,
         swayAmount: 0.009,
         maxAniso: maxAnisotropy,
         foliageTint: [0.52, 0.74, 0.28],
       }),
-      fern: extractMultiPrimitiveAsset((results[28] as { scene: THREE.Group }).scene, {
+      fern: extractMultiPrimitiveAsset((results[11] as { scene: THREE.Group }).scene, {
         fallbackColor: 0x2f541a,
         swayAmount: 0.024,
         isGroundPlant: true,
         maxAniso: maxAnisotropy,
         foliageTint: [0.68, 0.92, 0.44],
       }),
-      shrub: extractMultiPrimitiveAsset((results[29] as { scene: THREE.Group }).scene, {
+      shrub: extractMultiPrimitiveAsset((results[12] as { scene: THREE.Group }).scene, {
         fallbackColor: 0x2c4820,
         swayAmount: 0.015,
         maxAniso: maxAnisotropy,
         foliageTint: [0.64, 0.80, 0.44],
       }),
-      rock: extractMultiPrimitiveAsset((results[30] as { scene: THREE.Group }).scene, {
-        fallbackColor: 0x767874,
-        forceOpaque: true,
-        roughnessMin: 0.88,
-        maxAniso: maxAnisotropy,
-      }),
-      rockMoss: extractMultiPrimitiveAsset((results[31] as { scene: THREE.Group }).scene, {
+      rockMoss: extractMultiPrimitiveAsset((results[13] as { scene: THREE.Group }).scene, {
         fallbackColor: 0x626b60,
         forceOpaque: true,
         roughnessMin: 0.90,
         maxAniso: maxAnisotropy,
       }),
-      dryBranch: extractMultiPrimitiveAsset((results[32] as { scene: THREE.Group }).scene, {
+      dryBranch: extractMultiPrimitiveAsset((results[14] as { scene: THREE.Group }).scene, {
         fallbackColor: 0x524230,
         forceOpaque: true,
         roughnessMin: 0.94,
-        maxAniso: maxAnisotropy,
-      }),
-      barkDebris: extractMultiPrimitiveAsset((results[33] as { scene: THREE.Group }).scene, {
-        fallbackColor: 0x443628,
-        forceOpaque: true,
-        roughnessMin: 0.95,
-        maxAniso: maxAnisotropy,
-      }),
-      treeStump: extractMultiPrimitiveAsset((results[34] as { scene: THREE.Group }).scene, {
-        fallbackColor: 0x544334,
-        forceOpaque: true,
-        roughnessMin: 0.92,
-        maxAniso: maxAnisotropy,
-      }),
-      fencePost: extractMultiPrimitiveAsset((results[35] as { scene: THREE.Group }).scene, {
-        fallbackColor: 0x584430,
-        forceOpaque: true,
-        roughnessMin: 0.92,
         maxAniso: maxAnisotropy,
       }),
     },

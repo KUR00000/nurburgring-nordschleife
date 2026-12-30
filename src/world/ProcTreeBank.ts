@@ -247,27 +247,27 @@ export function buildProcTreeBank(fallbackAssets: LoadedAssets): ProcTreeBank {
 
   const spruceA = tryBuildSpecies(
     'Norway Spruce', 101, 18, [0.28, 0.56, 0.38], 0x2d2218, false,
-    fallbackAssets.models.pineV0, builtSpecies,
+    fallbackAssets.models.pineLod1, builtSpecies,
   );
   const spruceB = tryBuildSpecies(
     'Norway Spruce', 202, 16, [0.22, 0.48, 0.32], 0x261d16, false,
-    fallbackAssets.models.pineV1, builtSpecies,
+    fallbackAssets.models.pineLod1, builtSpecies,
   );
   const beechGreen = tryBuildSpecies(
     'European Beech', 303, 14, [0.48, 0.80, 0.24], 0x48443e, false,
-    fallbackAssets.models.oakLod0, builtSpecies,
+    fallbackAssets.models.oakLod1, builtSpecies,
   );
   const beechAutumn = tryBuildSpecies(
     'European Beech', 404, 13, [1.22, 0.68, 0.16], 0x464038, false,
-    fallbackAssets.models.larchV0, builtSpecies,
+    fallbackAssets.models.larchLod1, builtSpecies,
   );
   const oakRusset = tryBuildSpecies(
     'English Oak', 505, 14, [1.14, 0.42, 0.12], 0x382e24, false,
-    fallbackAssets.models.larchV1, builtSpecies,
+    fallbackAssets.models.larchLod1, builtSpecies,
   );
   const birchGold = tryBuildSpecies(
     'Silver Birch', 606, 12, [1.28, 0.88, 0.18], 0xb8b2aa, false,
-    fallbackAssets.models.larchV0, builtSpecies,
+    fallbackAssets.models.larchLod1, builtSpecies,
   );
   const bushDense = tryBuildSpecies(
     'Common Hazel', 707, 3.2, [0.36, 0.68, 0.26], 0x3b3126, true,

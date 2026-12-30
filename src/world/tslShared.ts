@@ -1,6 +1,5 @@
 import * as THREE from 'three/webgpu';
 import {
-  abs,
   clamp,
   cos,
   dot,
@@ -10,7 +9,6 @@ import {
   pow,
   sin,
   smoothstep,
-  texture,
   uniform,
   vec2,
   vec3,
@@ -125,83 +123,4 @@ export function meadowWave(xz: THREE.Node<'vec2'>, seed: THREE.Node<'float'>) {
     windTime.mul(3.2).add(xz.x.mul(0.61)).sub(xz.y.mul(0.47)).add(seed.mul(5.3)),
   ).mul(0.34);
   return gust.add(flutter);
-}
-
-/**
- * 4-Layer pure TSL alpine ground albedo operating directly on LINEAR HDR `.exr` textures:
- *  1. Gravel / damp earth curb transition + contact AO hugging the asphalt lip
- *  2. Sunlit alpine meadow grass blending HDR EXR texture + shared `grassTone`
- *  3. Dark earthy pine-needle forest duff (`forest_floor_diff.exr`) under spruce canopies
- *  4. Cool-slate / golden-lit Dolomite limestone cliff (`cliff_diff.exr`) on steep walls
- */
-export function alpineGroundShade(
-  worldPos: THREE.Node<'vec3'>,
-  worldNormal: THREE.Node<'vec3'>,
-  roadDist: THREE.Node<'float'>,
-  biome: THREE.Node<'float'>,
-  grassTex: THREE.Texture,
-  forestTex: THREE.Texture,
-  forestNorTex: THREE.Texture,
-  cliffTex: THREE.Texture,
-  cliffNorTex: THREE.Texture,
-) {
-  const xz = worldPos.xz;
-  const gUV = xz.mul(0.16);
-  const fUV = xz.mul(0.19);
-
-  const grassSample = texture(grassTex, gUV).rgb;
-  const tone = grassTone(xz);
-  // Linear HDR grass texture already spans [0..1.24] — keep rich green visible even on far slopes
-  const grassCol = grassSample.mul(tone.mul(4.8)).add(tone.mul(0.55));
-
-  const forestSample = texture(forestTex, fUV).rgb;
-  const forestN = texture(forestNorTex, fUV).rgb.mul(2.0).sub(1.0);
-  const forestShaded = forestSample.mul(
-    clamp(float(0.76).add(forestN.z.mul(0.34)), float(0.55), float(1.16)),
-  );
-
-  // Macro organic patch break-up under Alpine spruce trees
-  const patchNoise = sin(xz.x.mul(0.13).sub(xz.y.mul(0.11))).mul(0.5).add(0.5);
-  const underTrees = smoothstep(float(5.3), float(9.6), roadDist).mul(
-    smoothstep(float(0.3), float(0.82), biome),
-  );
-  const duffMask = clamp(
-    underTrees.mul(float(0.42).add(patchNoise.mul(0.46))),
-    float(0.0),
-    float(0.68),
-  );
-  const duffCol = forestShaded.mul(vec3(0.58, 0.50, 0.32));
-  const afterDuff = mix(grassCol, duffCol, duffMask);
-
-  // Gritty gravel/earth road lip + crisp contact AO right beside the asphalt edge
-  const curbEdge = float(1.0).sub(smoothstep(float(4.25), float(5.85), roadDist));
-  const curbDirt = forestShaded.mul(vec3(0.64, 0.54, 0.40));
-  const afterCurb = mix(afterDuff, curbDirt, curbEdge.mul(0.52));
-  const curbAO = mix(
-    float(1.0),
-    float(0.72),
-    float(1.0).sub(smoothstep(float(4.25), float(5.15), roadDist)),
-  );
-  const groundCol = afterCurb.mul(curbAO);
-
-  // Triplanar-style cliff rock blend on steep walls / high ledges
-  const an = abs(worldNormal);
-  const rockUV = mix(
-    worldPos.xy,
-    worldPos.zy,
-    smoothstep(float(0.45), float(0.55), an.x.sub(an.z)),
-  ).mul(0.055);
-  const rockSample = texture(cliffTex, rockUV).rgb;
-  const rockN = texture(cliffNorTex, rockUV).rgb.mul(2.0).sub(1.0);
-  const rockCol = rockSample
-    .mul(clamp(float(0.74).add(rockN.z.mul(0.32)).add(rockN.y.mul(0.14)), float(0.54), float(1.16)))
-    .mul(vec3(0.96, 0.94, 0.92));
-
-  const slopeMask = smoothstep(float(0.68), float(0.42), worldNormal.y);
-  const heightMask = smoothstep(float(42.0), float(76.0), worldPos.y).mul(
-    smoothstep(float(0.84), float(0.56), worldNormal.y),
-  );
-  const rockBlend = clamp(slopeMask.max(heightMask.mul(0.85)), float(0.0), float(1.0));
-
-  return mix(groundCol, rockCol, rockBlend);
 }

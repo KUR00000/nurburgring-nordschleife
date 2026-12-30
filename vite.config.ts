@@ -4,7 +4,7 @@ import path from 'node:path';
 export default defineConfig({
   resolve: {
     alias: {
-      'threejs-tree-gen': path.resolve(__dirname, '.cache/ProcThreeTree/src/index.js'),
+      'threejs-tree-gen': path.resolve(__dirname, 'vendor/ProcThreeTree/src/index.js'),
     },
   },
   server: {
